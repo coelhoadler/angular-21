@@ -1,0 +1,56 @@
+<div class="container">
+    <h1>Signal Forms - Angular 21</h1>
+
+    <form>
+        <div class="form-group">
+            <label for="name">Nome:</label>
+            <input id="name" type="text" [field]="form.name" placeholder="Digite seu nome" />
+            @if (form.name().touched() && form.name().invalid()) {
+            <div class="error">
+                @for (error of form.name().errors(); track error) {
+                <span>{{ error.message }}</span>
+                }
+            </div>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="email">E-mail:</label>
+            <input id="email" type="email" [field]="form.email" placeholder="Digite seu e-mail" />
+            @if (form.email().touched() && form.email().invalid()) {
+            <div class="error">
+                @for (error of form.email().errors(); track error) {
+                <span>{{ error.message }}</span>
+                }
+            </div>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="age">Idade:</label>
+            <input id="age" type="number" [field]="form.age" placeholder="Digite sua idade" />
+        </div>
+
+        <div class="form-group checkbox">
+            <label>
+                <input type="checkbox" [field]="form.acceptTerms" />
+                Aceito os termos e condições
+            </label>
+        </div>
+
+        <div class="button-group">
+            <button type="button" [disabled]="form().invalid()" (click)="onSubmit()">Enviar</button>
+            <button type="button" (click)="resetForm()">Limpar</button>
+        </div>
+    </form>
+
+    <div class="form-state">
+        <h3>Estado do Formulário:</h3>
+        <p><strong>Válido:</strong> {{ form().valid() }}</p>
+        <p><strong>Tocado:</strong> {{ form().touched() }}</p>
+        <p><strong>Sujo:</strong> {{ form().dirty() }}</p>
+
+        <h3>Valores:</h3>
+        <pre>{{ form().value() | json }}</pre>
+    </div>
+</div>
